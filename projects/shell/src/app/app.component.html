@@ -1,0 +1,36 @@
+<a class="skip-link" href="#main">{{ 'shell.skip' | mfTranslate }}</a>
+
+<header class="topbar">
+  <span class="brand">{{ 'shell.brand' | mfTranslate }}</span>
+
+  @if (session.isAuthenticated()) {
+    <nav aria-label="Main">
+      @for (item of nav(); track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="active">{{ item.labelKey | mfTranslate }}</a>
+      }
+    </nav>
+  }
+
+  <div class="tools">
+    <div class="locale" role="group" aria-label="Language">
+      @for (locale of locales; track locale.code) {
+        <button
+          type="button"
+          [attr.aria-pressed]="session.locale() === locale.code"
+          (click)="session.setLocale(locale.code)"
+        >
+          {{ locale.label }}
+        </button>
+      }
+    </div>
+
+    @if (session.user(); as user) {
+      <span class="user">{{ user.name }}</span>
+      <button type="button" (click)="signOut()">{{ 'shell.signOut' | mfTranslate }}</button>
+    }
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <router-outlet />
+</main>
