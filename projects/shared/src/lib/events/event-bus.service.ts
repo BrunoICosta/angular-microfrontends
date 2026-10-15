@@ -2,6 +2,8 @@ import { Injectable, Signal, WritableSignal, signal } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { MfEventMap, MfTopic } from '../contracts/events';
 
+const HISTORY_LIMIT = 500;
+
 /**
  * Typed pub/sub shared by every micro-frontend. Federated as a singleton,
  * so shell and remotes talk through the same instance without coupling.
@@ -10,10 +12,12 @@ import { MfEventMap, MfTopic } from '../contracts/events';
 export class EventBusService {
   private readonly subjects = new Map<MfTopic, Subject<unknown>>();
   private readonly latest = new Map<MfTopic, WritableSignal<unknown>>();
+  private readonly logs = new Map<MfTopic, WritableSignal<readonly unknown[]>>();
 
   emit<T extends MfTopic>(topic: T, payload: MfEventMap[T]): void {
     this.subject(topic).next(payload);
     this.latestSignal(topic).set(payload);
+    this.historySignal(topic).update((log) => [...log, payload].slice(-HISTORY_LIMIT));
   }
 
   on$<T extends MfTopic>(topic: T): Observable<MfEventMap[T]> {
@@ -25,6 +29,14 @@ export class EventBusService {
     return this.latestSignal(topic).asReadonly() as Signal<MfEventMap[T] | undefined>;
   }
 
+  /**
+   * Bounded log of every payload since page load. Remotes are lazy, so one that
+   * mounts late can still derive its state from events it never saw live.
+   */
+  history<T extends MfTopic>(topic: T): Signal<readonly MfEventMap[T][]> {
+    return this.historySignal(topic).asReadonly() as Signal<readonly MfEventMap[T][]>;
+  }
+
   private subject(topic: MfTopic): Subject<unknown> {
     let subject = this.subjects.get(topic);
     if (!subject) {
@@ -32,6 +44,15 @@ export class EventBusService {
       this.subjects.set(topic, subject);
     }
     return subject;
+  }
+
+  private historySignal(topic: MfTopic): WritableSignal<readonly unknown[]> {
+    let log = this.logs.get(topic);
+    if (!log) {
+      log = signal<readonly unknown[]>([]);
+      this.logs.set(topic, log);
+    }
+    return log;
   }
 
   private latestSignal(topic: MfTopic): WritableSignal<unknown> {

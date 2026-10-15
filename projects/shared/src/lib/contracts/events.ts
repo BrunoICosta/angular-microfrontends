@@ -1,4 +1,4 @@
-import { CartLine, Locale } from './domain';
+import { CartLine, Locale, Order } from './domain';
 
 /**
  * Cross-remote event contract. Remotes never import each other,
@@ -6,7 +6,7 @@ import { CartLine, Locale } from './domain';
  */
 export interface MfEventMap {
   'cart:item-added': Pick<CartLine, 'productId' | 'name' | 'price'>;
-  'order:placed': { orderId: string; total: number; items: number; placedAt: number };
+  'order:placed': { order: Order };
   'session:locale-changed': { locale: Locale };
 }
 
