@@ -1,0 +1,38 @@
+import { Translations } from '@mf/shared';
+
+export const ORDERS_TRANSLATIONS: Translations = {
+  'pt-BR': {
+    'orders.title': 'Pedidos',
+    'orders.cart': 'Carrinho',
+    'orders.cart.empty': 'Seu carrinho está vazio. Adicione produtos no catálogo.',
+    'orders.col.product': 'Produto',
+    'orders.col.qty': 'Qtd.',
+    'orders.col.price': 'Preço',
+    'orders.col.subtotal': 'Subtotal',
+    'orders.total': 'Total',
+    'orders.remove': 'Remover {name}',
+    'orders.checkout': 'Finalizar pedido',
+    'orders.placed': 'Pedido {id} realizado.',
+    'orders.history': 'Histórico',
+    'orders.history.empty': 'Nenhum pedido ainda.',
+    'orders.seed': 'Gerar pedidos de demonstração',
+    'orders.items': '{count} itens',
+  },
+  en: {
+    'orders.title': 'Orders',
+    'orders.cart': 'Cart',
+    'orders.cart.empty': 'Your cart is empty. Add products from the catalog.',
+    'orders.col.product': 'Product',
+    'orders.col.qty': 'Qty',
+    'orders.col.price': 'Price',
+    'orders.col.subtotal': 'Subtotal',
+    'orders.total': 'Total',
+    'orders.remove': 'Remove {name}',
+    'orders.checkout': 'Place order',
+    'orders.placed': 'Order {id} placed.',
+    'orders.history': 'History',
+    'orders.history.empty': 'No orders yet.',
+    'orders.seed': 'Generate demo orders',
+    'orders.items': '{count} items',
+  },
+};
