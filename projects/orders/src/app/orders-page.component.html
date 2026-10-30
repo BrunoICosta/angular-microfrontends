@@ -1,0 +1,66 @@
+<section class="card">
+  <h1>{{ 'orders.title' | mfTranslate }}</h1>
+  <p class="sr-only" role="status">{{ status() }}</p>
+
+  <h2>{{ 'orders.cart' | mfTranslate }}</h2>
+  @if (cart.lines().length === 0) {
+    <p>{{ 'orders.cart.empty' | mfTranslate }}</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'orders.col.product' | mfTranslate }}</th>
+          <th scope="col">{{ 'orders.col.qty' | mfTranslate }}</th>
+          <th scope="col">{{ 'orders.col.price' | mfTranslate }}</th>
+          <th scope="col">{{ 'orders.col.subtotal' | mfTranslate }}</th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (line of cart.lines(); track line.productId) {
+          <tr>
+            <td>{{ line.name }}</td>
+            <td>{{ line.quantity }}</td>
+            <td>{{ line.price | currency: currencyCode() : 'symbol' : '1.2-2' : locale() }}</td>
+            <td>{{ line.price * line.quantity | currency: currencyCode() : 'symbol' : '1.2-2' : locale() }}</td>
+            <td>
+              <button type="button" (click)="cart.remove(line.productId)">
+                <span aria-hidden="true">✕</span>
+                <span class="sr-only">{{ 'orders.remove' | mfTranslate: { name: line.name } }}</span>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row" colspan="3">{{ 'orders.total' | mfTranslate }}</th>
+          <td colspan="2">{{ cart.total() | currency: currencyCode() : 'symbol' : '1.2-2' : locale() }}</td>
+        </tr>
+      </tfoot>
+    </table>
+    <button type="button" class="primary" (click)="checkout()">{{ 'orders.checkout' | mfTranslate }}</button>
+  }
+
+  <div class="history-head">
+    <h2>{{ 'orders.history' | mfTranslate }}</h2>
+    @if (canSeed()) {
+      <button type="button" (click)="store.seedDemo()">{{ 'orders.seed' | mfTranslate }}</button>
+    }
+  </div>
+
+  @if (store.orders().length === 0) {
+    <p>{{ 'orders.history.empty' | mfTranslate }}</p>
+  } @else {
+    <ul class="history">
+      @for (order of store.orders(); track order.id) {
+        <li>
+          <strong>{{ order.id }}</strong>
+          <span>{{ order.placedAt | date: 'short' : undefined : locale() }}</span>
+          <span>{{ 'orders.items' | mfTranslate: { count: order.lines.length } }}</span>
+          <span class="amount">{{ order.total | currency: currencyCode() : 'symbol' : '1.2-2' : locale() }}</span>
+        </li>
+      }
+    </ul>
+  }
+</section>
