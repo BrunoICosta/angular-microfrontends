@@ -1,0 +1,79 @@
+<section class="card">
+  <h1>{{ 'analytics.title' | mfTranslate }}</h1>
+
+  @if (!store.hasData()) {
+    <p>{{ 'analytics.empty' | mfTranslate }}</p>
+  } @else {
+    <dl class="kpis">
+      <div>
+        <dt>{{ 'analytics.kpi.revenue' | mfTranslate }}</dt>
+        <dd>{{ store.kpis().revenue | currency: currencyCode() : 'symbol' : '1.0-0' : locale() }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'analytics.kpi.orders' | mfTranslate }}</dt>
+        <dd>{{ store.kpis().orders }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'analytics.kpi.items' | mfTranslate }}</dt>
+        <dd>{{ store.kpis().itemsSold }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'analytics.kpi.ticket' | mfTranslate }}</dt>
+        <dd>{{ store.kpis().averageTicket | currency: currencyCode() : 'symbol' : '1.0-0' : locale() }}</dd>
+      </div>
+    </dl>
+
+    <h2>{{ 'analytics.daily' | mfTranslate }}</h2>
+    <svg
+      class="chart"
+      role="img"
+      [attr.aria-label]="'analytics.daily.label' | mfTranslate"
+      [attr.viewBox]="'0 0 100 ' + chartHeight"
+      preserveAspectRatio="none"
+    >
+      @for (bar of bars(); track bar.day) {
+        <rect [attr.x]="bar.x" [attr.y]="bar.y" [attr.width]="bar.width" [attr.height]="bar.height" rx="0.6" />
+      }
+    </svg>
+
+    <details>
+      <summary>{{ 'analytics.col.revenue' | mfTranslate }}</summary>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{{ 'analytics.col.day' | mfTranslate }}</th>
+            <th scope="col">{{ 'analytics.col.revenue' | mfTranslate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (point of store.daily(); track point.day) {
+            <tr>
+              <td>{{ point.day | date: 'shortDate' : 'UTC' : locale() }}</td>
+              <td>{{ point.revenue | currency: currencyCode() : 'symbol' : '1.0-0' : locale() }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </details>
+
+    <h2>{{ 'analytics.top' | mfTranslate }}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'analytics.col.product' | mfTranslate }}</th>
+          <th scope="col">{{ 'analytics.col.units' | mfTranslate }}</th>
+          <th scope="col">{{ 'analytics.col.revenue' | mfTranslate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of store.top(); track product.productId) {
+          <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.units }}</td>
+            <td>{{ product.revenue | currency: currencyCode() : 'symbol' : '1.0-0' : locale() }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>
