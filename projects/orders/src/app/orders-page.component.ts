@@ -1,11 +1,10 @@
-import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import { CartStore, I18nService, SessionStore, TranslatePipe } from '@mf/shared';
+import { CartStore, DatePipe, I18nService, MoneyPipe, SessionStore, TranslatePipe } from '@mf/shared';
 import { OrdersStore } from './orders.store';
 
 @Component({
   selector: 'mf-orders-page',
-  imports: [CurrencyPipe, DatePipe, TranslatePipe],
+  imports: [DatePipe, MoneyPipe, TranslatePipe],
   styleUrl: './orders-page.component.scss',
   templateUrl: './orders-page.component.html',
 })
@@ -16,7 +15,6 @@ export class OrdersPageComponent {
   private readonly session = inject(SessionStore);
 
   protected readonly locale = this.session.locale;
-  protected readonly currencyCode = computed(() => (this.locale() === 'pt-BR' ? 'BRL' : 'USD'));
   protected readonly canSeed = computed(() => this.session.hasRole('admin'));
   protected readonly status = signal('');
 

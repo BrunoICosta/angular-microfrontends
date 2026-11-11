@@ -1,13 +1,12 @@
-import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
-import { SessionStore, TranslatePipe } from '@mf/shared';
+import { DatePipe, MoneyPipe, SessionStore, TranslatePipe } from '@mf/shared';
 import { AnalyticsStore } from './analytics.store';
 
 const CHART_HEIGHT = 160;
 
 @Component({
   selector: 'mf-analytics-page',
-  imports: [CurrencyPipe, DatePipe, TranslatePipe],
+  imports: [DatePipe, MoneyPipe, TranslatePipe],
   styleUrl: './analytics-page.component.scss',
   templateUrl: './analytics-page.component.html',
 })
@@ -16,7 +15,6 @@ export class AnalyticsPageComponent {
   private readonly session = inject(SessionStore);
 
   protected readonly locale = this.session.locale;
-  protected readonly currencyCode = computed(() => (this.locale() === 'pt-BR' ? 'BRL' : 'USD'));
   protected readonly chartHeight = CHART_HEIGHT;
 
   protected readonly bars = computed(() => {

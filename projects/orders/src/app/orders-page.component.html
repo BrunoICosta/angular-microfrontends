@@ -21,8 +21,8 @@
           <tr>
             <td>{{ line.name }}</td>
             <td>{{ line.quantity }}</td>
-            <td>{{ line.price | currency: currencyCode() : 'symbol' : '1.2-2' : locale() }}</td>
-            <td>{{ line.price * line.quantity | currency: currencyCode() : 'symbol' : '1.2-2' : locale() }}</td>
+            <td>{{ line.price | mfMoney: locale() }}</td>
+            <td>{{ line.price * line.quantity | mfMoney: locale() }}</td>
             <td>
               <button type="button" (click)="cart.remove(line.productId)">
                 <span aria-hidden="true">✕</span>
@@ -35,7 +35,7 @@
       <tfoot>
         <tr>
           <th scope="row" colspan="3">{{ 'orders.total' | mfTranslate }}</th>
-          <td colspan="2">{{ cart.total() | currency: currencyCode() : 'symbol' : '1.2-2' : locale() }}</td>
+          <td colspan="2">{{ cart.total() | mfMoney: locale() }}</td>
         </tr>
       </tfoot>
     </table>
@@ -56,9 +56,9 @@
       @for (order of store.orders(); track order.id) {
         <li>
           <strong>{{ order.id }}</strong>
-          <span>{{ order.placedAt | date: 'short' : undefined : locale() }}</span>
+          <span>{{ order.placedAt | mfDate: locale() : true }}</span>
           <span>{{ 'orders.items' | mfTranslate: { count: order.lines.length } }}</span>
-          <span class="amount">{{ order.total | currency: currencyCode() : 'symbol' : '1.2-2' : locale() }}</span>
+          <span class="amount">{{ order.total | mfMoney: locale() }}</span>
         </li>
       }
     </ul>

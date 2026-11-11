@@ -7,7 +7,7 @@
     <dl class="kpis">
       <div>
         <dt>{{ 'analytics.kpi.revenue' | mfTranslate }}</dt>
-        <dd>{{ store.kpis().revenue | currency: currencyCode() : 'symbol' : '1.0-0' : locale() }}</dd>
+        <dd>{{ store.kpis().revenue | mfMoney: locale() : 0 }}</dd>
       </div>
       <div>
         <dt>{{ 'analytics.kpi.orders' | mfTranslate }}</dt>
@@ -19,7 +19,7 @@
       </div>
       <div>
         <dt>{{ 'analytics.kpi.ticket' | mfTranslate }}</dt>
-        <dd>{{ store.kpis().averageTicket | currency: currencyCode() : 'symbol' : '1.0-0' : locale() }}</dd>
+        <dd>{{ store.kpis().averageTicket | mfMoney: locale() : 0 }}</dd>
       </div>
     </dl>
 
@@ -48,8 +48,8 @@
         <tbody>
           @for (point of store.daily(); track point.day) {
             <tr>
-              <td>{{ point.day | date: 'shortDate' : 'UTC' : locale() }}</td>
-              <td>{{ point.revenue | currency: currencyCode() : 'symbol' : '1.0-0' : locale() }}</td>
+              <td>{{ point.day | mfDate: locale() }}</td>
+              <td>{{ point.revenue | mfMoney: locale() : 0 }}</td>
             </tr>
           }
         </tbody>
@@ -70,7 +70,7 @@
           <tr>
             <td>{{ product.name }}</td>
             <td>{{ product.units }}</td>
-            <td>{{ product.revenue | currency: currencyCode() : 'symbol' : '1.0-0' : locale() }}</td>
+            <td>{{ product.revenue | mfMoney: locale() : 0 }}</td>
           </tr>
         }
       </tbody>

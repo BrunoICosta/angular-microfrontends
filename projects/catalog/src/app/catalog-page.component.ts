@@ -1,11 +1,10 @@
-import { CurrencyPipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
-import { CartStore, I18nService, Product, SessionStore, TranslatePipe } from '@mf/shared';
+import { Component, inject, signal } from '@angular/core';
+import { CartStore, I18nService, MoneyPipe, Product, SessionStore, TranslatePipe } from '@mf/shared';
 import { ProductsStore } from './products.store';
 
 @Component({
   selector: 'mf-catalog-page',
-  imports: [CurrencyPipe, TranslatePipe],
+  imports: [MoneyPipe, TranslatePipe],
   styleUrl: './catalog-page.component.scss',
   template: `
     <section class="card">
@@ -38,7 +37,7 @@ import { ProductsStore } from './products.store';
           @for (product of store.visible(); track product.id) {
             <li class="product">
               <h2>{{ product.name }}</h2>
-              <p class="price">{{ product.price | currency: currencyCode() : 'symbol' : '1.2-2' : locale() }}</p>
+              <p class="price">{{ product.price | mfMoney: locale() }}</p>
               <p class="stock">{{ 'catalog.stock' | mfTranslate: { count: product.stock } }}</p>
               <button type="button" (click)="add(product)">{{ 'catalog.add' | mfTranslate }}</button>
             </li>
@@ -55,7 +54,6 @@ export class CatalogPageComponent {
   private readonly session = inject(SessionStore);
 
   protected readonly locale = this.session.locale;
-  protected readonly currencyCode = computed(() => (this.locale() === 'pt-BR' ? 'BRL' : 'USD'));
   protected readonly announcement = signal('');
 
   protected add(product: Product): void {
