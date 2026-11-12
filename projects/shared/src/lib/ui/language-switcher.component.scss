@@ -1,0 +1,52 @@
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--mf-border);
+  border-radius: 999px;
+  background: var(--mf-surface);
+}
+
+.option {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+
+  mf-flag {
+    opacity: 0.55;
+    filter: grayscale(0.7);
+    transition:
+      opacity 0.15s,
+      filter 0.15s;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--mf-hover);
+
+    mf-flag {
+      opacity: 1;
+      filter: none;
+    }
+  }
+
+  /* Selected: full color plus a ring, so the state is not conveyed by color alone. */
+  &[aria-checked='true'] {
+    background: var(--mf-accent-soft);
+
+    mf-flag {
+      opacity: 1;
+      filter: none;
+      box-shadow:
+        0 0 0 2px var(--mf-surface),
+        0 0 0 4px var(--mf-accent);
+    }
+  }
+}
