@@ -3,6 +3,12 @@ import { Observable, Subject } from 'rxjs';
 import { MfEventMap, MfTopic } from '../contracts/events';
 
 const HISTORY_LIMIT = 500;
+const FEED_LIMIT = 100;
+
+/** Discriminated union: narrowing on `topic` types the payload. */
+export type BusEntry = {
+  [T in MfTopic]: { readonly topic: T; readonly payload: MfEventMap[T]; readonly at: number };
+}[MfTopic];
 
 /**
  * Typed pub/sub shared by every micro-frontend. Federated as a singleton,
@@ -14,7 +20,15 @@ export class EventBusService {
   private readonly latest = new Map<MfTopic, WritableSignal<unknown>>();
   private readonly logs = new Map<MfTopic, WritableSignal<readonly unknown[]>>();
 
+  private readonly _feed = signal<readonly BusEntry[]>([]);
+
+  /** Every event of every topic in arrival order, for activity timelines. */
+  readonly feed = this._feed.asReadonly();
+
   emit<T extends MfTopic>(topic: T, payload: MfEventMap[T]): void {
+    this._feed.update((feed) =>
+      [...feed, { topic, payload, at: Date.now() } as BusEntry].slice(-FEED_LIMIT),
+    );
     this.subject(topic).next(payload);
     this.latestSignal(topic).set(payload);
     this.historySignal(topic).update((log) => [...log, payload].slice(-HISTORY_LIMIT));

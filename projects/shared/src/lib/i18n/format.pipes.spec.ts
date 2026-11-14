@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { formatDate, formatMoney } from './format.pipes';
 
-const normalize = (text: string) => text.replace(/ /g, ' ');
+const normalize = (text: string) => text.replaceAll(String.fromCharCode(0xa0), ' ');
 
 describe('format helpers', () => {
   it('formats money per locale', () => {
@@ -14,5 +14,6 @@ describe('format helpers', () => {
     const ts = Date.UTC(2026, 10, 5, 12);
     expect(formatDate(ts, 'pt-BR')).toBe('05/11/2026');
     expect(formatDate(ts, 'en')).toBe('11/5/26');
+    expect(formatDate(ts, 'pt-BR', false, true)).toBe('05/11');
   });
 });

@@ -29,6 +29,17 @@ describe('EventBusService', () => {
     expect(last()).toEqual({ locale: 'en' });
   });
 
+  it('records a chronological feed across topics', () => {
+    const bus = create();
+    bus.emit('session:locale-changed', { locale: 'en' });
+    bus.emit('order:placed', { order: order('o1', 10) });
+
+    expect(bus.feed().map((entry) => entry.topic)).toEqual([
+      'session:locale-changed',
+      'order:placed',
+    ]);
+  });
+
   it('keeps a bounded history so late remotes can catch up', () => {
     const bus = create();
     for (let i = 0; i < 520; i++) bus.emit('order:placed', { order: order(`o${i}`, i) });

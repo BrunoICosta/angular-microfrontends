@@ -16,12 +16,16 @@ export function formatMoney(value: number, locale: Locale, fractionDigits = 2): 
   }).format(value);
 }
 
-export function formatDate(value: number, locale: Locale, withTime = false): string {
-  return new Intl.DateTimeFormat(locale, {
-    dateStyle: 'short',
-    ...(withTime ? { timeStyle: 'short' } : {}),
-    timeZone: 'UTC',
-  }).format(value);
+export function formatDate(
+  value: number,
+  locale: Locale,
+  withTime = false,
+  dayMonth = false,
+): string {
+  const options: Intl.DateTimeFormatOptions = dayMonth
+    ? { day: '2-digit', month: '2-digit' }
+    : { dateStyle: 'short', ...(withTime ? { timeStyle: 'short' as const } : {}) };
+  return new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(value);
 }
 
 @Pipe({ name: 'mfMoney' })
@@ -33,7 +37,7 @@ export class MoneyPipe implements PipeTransform {
 
 @Pipe({ name: 'mfDate' })
 export class DatePipe implements PipeTransform {
-  transform(value: number, locale: Locale, withTime = false): string {
-    return formatDate(value, locale, withTime);
+  transform(value: number, locale: Locale, withTime = false, dayMonth = false): string {
+    return formatDate(value, locale, withTime, dayMonth);
   }
 }
