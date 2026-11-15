@@ -1,15 +1,18 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { TranslatePipe } from '@mf/shared';
+import { IconComponent, TranslatePipe } from '@mf/shared';
 
 @Component({
   selector: 'mf-remote-unavailable',
-  imports: [TranslatePipe],
+  imports: [IconComponent, TranslatePipe],
   template: `
-    <section class="card" role="alert">
-      <h2>{{ 'shell.unavailable.title' | mfTranslate }}</h2>
+    <section class="card empty-state" role="alert">
+      <mf-icon name="plug" [size]="40" />
+      <h1>{{ 'shell.unavailable.title' | mfTranslate }}</h1>
       <p>{{ 'shell.unavailable.body' | mfTranslate: { remote } }}</p>
-      <button type="button" (click)="reload()">{{ 'shell.unavailable.retry' | mfTranslate }}</button>
+      <button type="button" class="btn primary" (click)="reload()">
+        {{ 'shell.unavailable.retry' | mfTranslate }}
+      </button>
     </section>
   `,
 })
