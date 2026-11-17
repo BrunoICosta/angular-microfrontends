@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { Role, SessionStore, TranslatePipe, User } from '@mf/shared';
+import { IconComponent, Role, SessionStore, TranslatePipe, User } from '@mf/shared';
 
 const DEMO_USERS: Record<Role, User> = {
   admin: { id: 'u-admin', name: 'Marina Alves', role: 'admin' },
@@ -10,26 +10,17 @@ const DEMO_USERS: Record<Role, User> = {
 
 @Component({
   selector: 'mf-login-page',
-  imports: [TranslatePipe],
-  template: `
-    <section class="card narrow">
-      <h1>{{ 'shell.login.title' | mfTranslate }}</h1>
-      <p>{{ 'shell.login.subtitle' | mfTranslate }}</p>
-      <div class="actions">
-        @for (role of roles; track role) {
-          <button type="button" (click)="signIn(role)">
-            {{ 'shell.login.' + role | mfTranslate }}
-          </button>
-        }
-      </div>
-    </section>
-  `,
+  imports: [IconComponent, TranslatePipe],
+  styleUrl: './login-page.component.scss',
+  templateUrl: './login-page.component.html',
 })
 export class LoginPageComponent {
   private readonly session = inject(SessionStore);
   private readonly router = inject(Router);
 
   protected readonly roles: readonly Role[] = ['admin', 'manager', 'viewer'];
+  protected readonly points = ['shell.login.point1', 'shell.login.point2', 'shell.login.point3'];
+  protected readonly demoUsers = DEMO_USERS;
 
   protected signIn(role: Role): void {
     this.session.signIn(DEMO_USERS[role]);

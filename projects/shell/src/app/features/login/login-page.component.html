@@ -1,0 +1,42 @@
+<div class="split">
+  <section class="hero">
+    <span class="logo"><mf-icon name="layers" [size]="26" /></span>
+    <p class="eyebrow">{{ 'shell.login.eyebrow' | mfTranslate }}</p>
+    <h1>{{ 'shell.login.headline' | mfTranslate }}</h1>
+    <p class="lead">{{ 'shell.login.lead' | mfTranslate }}</p>
+    <ul>
+      @for (point of points; track point) {
+        <li>
+          <mf-icon name="check" [size]="18" />
+          <span>{{ point | mfTranslate }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="box">
+      <h2>{{ 'shell.login.title' | mfTranslate }}</h2>
+      <p class="subtitle">{{ 'shell.login.subtitle' | mfTranslate }}</p>
+
+      <ul class="roles">
+        @for (role of roles; track role) {
+          <li>
+            <button type="button" class="role" (click)="signIn(role)">
+              <span class="icon"><mf-icon [name]="role === 'viewer' ? 'lock' : 'shield'" /></span>
+              <span class="text">
+                <strong>{{ 'shell.role.' + role | mfTranslate }}</strong>
+                <small>{{ demoUsers[role].name }}</small>
+                <span>{{ 'shell.login.' + role + '.desc' | mfTranslate }}</span>
+              </span>
+              <mf-icon name="arrow" [size]="18" />
+              <span class="sr-only">{{
+                'shell.login.enter' | mfTranslate: { role: ('shell.role.' + role | mfTranslate) }
+              }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+</div>
