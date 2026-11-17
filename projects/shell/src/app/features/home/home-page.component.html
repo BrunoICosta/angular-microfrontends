@@ -1,0 +1,83 @@
+<section class="banner">
+  <div>
+    <h1>{{ 'shell.home.title' | mfTranslate: { name: userName() } }}</h1>
+    <p>{{ 'shell.home.body' | mfTranslate }}</p>
+  </div>
+</section>
+
+<dl class="stats">
+  <div class="stat">
+    <span class="tile"><mf-icon name="cart" /></span>
+    <div>
+      <dt>{{ 'shell.home.stat.cart' | mfTranslate }}</dt>
+      <dd>{{ cart.count() }}</dd>
+    </div>
+  </div>
+  <div class="stat">
+    <span class="tile"><mf-icon name="receipt" /></span>
+    <div>
+      <dt>{{ 'shell.home.stat.orders' | mfTranslate }}</dt>
+      <dd>{{ ordersPlaced() }}</dd>
+    </div>
+  </div>
+  <div class="stat">
+    <span class="tile"><mf-icon name="zap" /></span>
+    <div>
+      <dt>{{ 'shell.home.stat.events' | mfTranslate }}</dt>
+      <dd>{{ eventCount() }}</dd>
+    </div>
+  </div>
+</dl>
+
+<h2 class="heading">{{ 'shell.home.areas' | mfTranslate }}</h2>
+<ul class="areas">
+  @for (area of areas(); track area.path) {
+    <li class="card area" [class.locked]="!area.allowed">
+      <span class="tile"><mf-icon [name]="area.icon" [size]="22" /></span>
+      <h3>{{ area.labelKey | mfTranslate }}</h3>
+      <p>{{ area.descriptionKey ?? '' | mfTranslate }}</p>
+      <div class="foot">
+        @if (area.allowed) {
+          <span class="badge success"
+            ><mf-icon name="plug" [size]="13" /> {{ 'shell.area.remote' | mfTranslate }}</span
+          >
+          <a class="btn sm primary" [routerLink]="area.path">
+            {{ 'shell.area.open' | mfTranslate }}
+            <mf-icon name="arrow" [size]="14" />
+          </a>
+        } @else {
+          <span class="badge neutral">
+            <mf-icon name="lock" [size]="13" />
+            {{
+              'shell.home.locked'
+                | mfTranslate: { role: ('shell.role.' + area.minimumRole | mfTranslate) }
+            }}
+          </span>
+        }
+      </div>
+    </li>
+  }
+</ul>
+
+<div class="two">
+  <section class="card">
+    <h2>{{ 'shell.home.activity' | mfTranslate }}</h2>
+    @if (activity().length === 0) {
+      <p class="muted">{{ 'shell.home.activity.empty' | mfTranslate }}</p>
+    } @else {
+      <ol class="feed" aria-live="polite">
+        @for (row of activity(); track row.key) {
+          <li>
+            <span class="tile sm"><mf-icon [name]="row.icon" [size]="16" /></span>
+            <span>{{ row.text }}</span>
+          </li>
+        }
+      </ol>
+    }
+  </section>
+
+  <section class="card">
+    <h2>{{ 'shell.arch.title' | mfTranslate }}</h2>
+    <mf-architecture-diagram />
+  </section>
+</div>
