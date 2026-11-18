@@ -1,63 +1,63 @@
 import { Component, inject, signal } from '@angular/core';
-import { CartStore, I18nService, MoneyPipe, Product, SessionStore, TranslatePipe } from '@mf/shared';
-import { ProductsStore } from './products.store';
+import {
+  CartStore,
+  I18nService,
+  IconComponent,
+  IconName,
+  MoneyPipe,
+  Product,
+  SessionStore,
+  ToastService,
+  TranslatePipe,
+} from '@mf/shared';
+import { ProductsStore, SortKey } from './products.store';
+
+interface CategoryStyle {
+  readonly icon: IconName;
+  readonly hue: number;
+}
+
+const CATEGORY_STYLES: Record<string, CategoryStyle> = {
+  peripherals: { icon: 'zap', hue: 255 },
+  displays: { icon: 'layers', hue: 195 },
+  accessories: { icon: 'grid', hue: 30 },
+  audio: { icon: 'chart', hue: 330 },
+};
+const FALLBACK_STYLE: CategoryStyle = { icon: 'box', hue: 215 };
 
 @Component({
   selector: 'mf-catalog-page',
-  imports: [MoneyPipe, TranslatePipe],
+  imports: [IconComponent, MoneyPipe, TranslatePipe],
   styleUrl: './catalog-page.component.scss',
-  template: `
-    <section class="card">
-      <header class="head">
-        <h1>{{ 'catalog.title' | mfTranslate }}</h1>
-        <p class="cart" aria-live="polite">{{ 'catalog.cart' | mfTranslate: { count: cart.count() } }}</p>
-      </header>
-
-      <div class="filters">
-        <label>
-          {{ 'catalog.search' | mfTranslate }}
-          <input type="search" [value]="store.query()" (input)="store.query.set($any($event.target).value)" />
-        </label>
-        <label>
-          {{ 'catalog.category' | mfTranslate }}
-          <select [value]="store.category()" (change)="store.category.set($any($event.target).value)">
-            @for (category of store.categories(); track category) {
-              <option [value]="category">{{ 'catalog.category.' + category | mfTranslate }}</option>
-            }
-          </select>
-        </label>
-      </div>
-
-      <p class="sr-only" role="status">{{ announcement() }}</p>
-
-      @if (store.visible().length === 0) {
-        <p>{{ 'catalog.empty' | mfTranslate }}</p>
-      } @else {
-        <ul class="grid">
-          @for (product of store.visible(); track product.id) {
-            <li class="product">
-              <h2>{{ product.name }}</h2>
-              <p class="price">{{ product.price | mfMoney: locale() }}</p>
-              <p class="stock">{{ 'catalog.stock' | mfTranslate: { count: product.stock } }}</p>
-              <button type="button" (click)="add(product)">{{ 'catalog.add' | mfTranslate }}</button>
-            </li>
-          }
-        </ul>
-      }
-    </section>
-  `,
+  templateUrl: './catalog-page.component.html',
 })
 export class CatalogPageComponent {
   protected readonly store = inject(ProductsStore);
   protected readonly cart = inject(CartStore);
   private readonly i18n = inject(I18nService);
   private readonly session = inject(SessionStore);
+  private readonly toast = inject(ToastService);
 
   protected readonly locale = this.session.locale;
   protected readonly announcement = signal('');
+  protected readonly sortOptions: readonly SortKey[] = ['name', 'price-asc', 'price-desc'];
+
+  protected styleOf(category: string): CategoryStyle {
+    return CATEGORY_STYLES[category] ?? FALLBACK_STYLE;
+  }
+
+  protected onQuery(event: Event): void {
+    this.store.query.set((event.target as HTMLInputElement).value);
+  }
+
+  protected onSort(event: Event): void {
+    this.store.sort.set((event.target as HTMLSelectElement).value as SortKey);
+  }
 
   protected add(product: Product): void {
     this.cart.add({ productId: product.id, name: product.name, price: product.price });
-    this.announcement.set(this.i18n.t('catalog.added', { name: product.name }));
+    const message = this.i18n.t('catalog.added', { name: product.name });
+    this.announcement.set(message);
+    this.toast.show(message, 'success');
   }
 }

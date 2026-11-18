@@ -1,0 +1,94 @@
+<header class="page-header">
+  <div>
+    <h1>{{ 'catalog.title' | mfTranslate }}</h1>
+    <p>{{ 'catalog.subtitle' | mfTranslate }}</p>
+  </div>
+  <p class="cart-pill" [attr.aria-label]="'catalog.cart' | mfTranslate: { count: cart.count() }">
+    <mf-icon name="cart" [size]="18" />
+    <span>{{ 'catalog.cartItems' | mfTranslate: { count: cart.count() } }}</span>
+    <strong>{{ cart.total() | mfMoney: locale() }}</strong>
+  </p>
+</header>
+
+<section class="toolbar card" [attr.aria-label]="'catalog.categories' | mfTranslate">
+  <div class="controls">
+    <label class="field">
+      <span>{{ 'catalog.search' | mfTranslate }}</span>
+      <span class="search-box">
+        <mf-icon name="search" [size]="18" />
+        <input type="search" [value]="store.query()" (input)="onQuery($event)" />
+      </span>
+    </label>
+    <label class="field">
+      <span>{{ 'catalog.sort' | mfTranslate }}</span>
+      <select (change)="onSort($event)">
+        @for (option of sortOptions; track option) {
+          <option [value]="option" [selected]="option === store.sort()">
+            {{ 'catalog.sort.' + option | mfTranslate }}
+          </option>
+        }
+      </select>
+    </label>
+  </div>
+
+  <div class="chips" role="group" [attr.aria-label]="'catalog.category' | mfTranslate">
+    @for (category of store.categories(); track category) {
+      <button
+        type="button"
+        class="chip"
+        [attr.aria-pressed]="store.category() === category"
+        (click)="store.category.set(category)"
+      >
+        {{ 'catalog.category.' + category | mfTranslate }}
+        <span class="count">{{ store.categoryCounts()[category] }}</span>
+      </button>
+    }
+  </div>
+
+  <p class="results">{{ 'catalog.results' | mfTranslate: { count: store.visible().length } }}</p>
+</section>
+
+<p class="sr-only" role="status">{{ announcement() }}</p>
+
+@if (store.visible().length === 0) {
+  <div class="card empty-state">
+    <mf-icon name="search" [size]="40" />
+    <h2>{{ 'catalog.empty.title' | mfTranslate }}</h2>
+    <p>{{ 'catalog.empty' | mfTranslate }}</p>
+    <button type="button" class="btn" (click)="store.reset()">
+      {{ 'catalog.clear' | mfTranslate }}
+    </button>
+  </div>
+} @else {
+  <ul class="grid">
+    @for (product of store.visible(); track product.id) {
+      <li class="product" [style.--hue]="styleOf(product.category).hue">
+        <div class="top">
+          <span class="tile"><mf-icon [name]="styleOf(product.category).icon" [size]="24" /></span>
+          <span class="badge category">{{
+            'catalog.category.' + product.category | mfTranslate
+          }}</span>
+        </div>
+        <h2>{{ product.name }}</h2>
+        <p class="price">{{ product.price | mfMoney: locale() }}</p>
+        @if (product.stock < 10) {
+          <span class="badge warning">{{
+            'catalog.stock.low' | mfTranslate: { count: product.stock }
+          }}</span>
+        } @else {
+          <span
+            class="badge"
+            [class.success]="product.stock >= 20"
+            [class.neutral]="product.stock < 20"
+          >
+            {{ 'catalog.stock.ok' | mfTranslate: { count: product.stock } }}
+          </span>
+        }
+        <button type="button" class="btn primary add" (click)="add(product)">
+          <mf-icon name="cart" [size]="18" />
+          {{ 'catalog.add' | mfTranslate }}
+        </button>
+      </li>
+    }
+  </ul>
+}

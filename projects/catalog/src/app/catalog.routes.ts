@@ -10,7 +10,9 @@ export const CATALOG_ROUTES: Routes = [
     path: '',
     providers: [
       ProductsStore,
-      provideEnvironmentInitializer(() => inject(I18nService).register('catalog', CATALOG_TRANSLATIONS)),
+      provideEnvironmentInitializer(() =>
+        inject(I18nService).register('catalog', CATALOG_TRANSLATIONS),
+      ),
     ],
     loadComponent: () => import('./catalog-page.component').then((m) => m.CatalogPageComponent),
   },
