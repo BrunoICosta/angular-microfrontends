@@ -1,66 +1,149 @@
-<section class="card">
-  <h1>{{ 'orders.title' | mfTranslate }}</h1>
-  <p class="sr-only" role="status">{{ status() }}</p>
-
-  <h2>{{ 'orders.cart' | mfTranslate }}</h2>
-  @if (cart.lines().length === 0) {
-    <p>{{ 'orders.cart.empty' | mfTranslate }}</p>
-  } @else {
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">{{ 'orders.col.product' | mfTranslate }}</th>
-          <th scope="col">{{ 'orders.col.qty' | mfTranslate }}</th>
-          <th scope="col">{{ 'orders.col.price' | mfTranslate }}</th>
-          <th scope="col">{{ 'orders.col.subtotal' | mfTranslate }}</th>
-          <th scope="col"></th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (line of cart.lines(); track line.productId) {
-          <tr>
-            <td>{{ line.name }}</td>
-            <td>{{ line.quantity }}</td>
-            <td>{{ line.price | mfMoney: locale() }}</td>
-            <td>{{ line.price * line.quantity | mfMoney: locale() }}</td>
-            <td>
-              <button type="button" (click)="cart.remove(line.productId)">
-                <span aria-hidden="true">✕</span>
-                <span class="sr-only">{{ 'orders.remove' | mfTranslate: { name: line.name } }}</span>
-              </button>
-            </td>
-          </tr>
-        }
-      </tbody>
-      <tfoot>
-        <tr>
-          <th scope="row" colspan="3">{{ 'orders.total' | mfTranslate }}</th>
-          <td colspan="2">{{ cart.total() | mfMoney: locale() }}</td>
-        </tr>
-      </tfoot>
-    </table>
-    <button type="button" class="primary" (click)="checkout()">{{ 'orders.checkout' | mfTranslate }}</button>
-  }
-
-  <div class="history-head">
-    <h2>{{ 'orders.history' | mfTranslate }}</h2>
-    @if (canSeed()) {
-      <button type="button" (click)="store.seedDemo()">{{ 'orders.seed' | mfTranslate }}</button>
-    }
+<header class="page-header">
+  <div>
+    <h1>{{ 'orders.title' | mfTranslate }}</h1>
+    <p>{{ 'orders.subtitle' | mfTranslate }}</p>
   </div>
+  <div class="summary">
+    <span class="badge neutral">
+      <mf-icon name="receipt" [size]="14" />
+      {{ 'orders.summary.orders' | mfTranslate: { count: store.orders().length } }}
+    </span>
+    <span class="badge success">
+      <mf-icon name="dollar" [size]="14" />
+      {{ 'orders.summary.revenue' | mfTranslate }}: {{ revenue() | mfMoney: locale() }}
+    </span>
+  </div>
+</header>
 
-  @if (store.orders().length === 0) {
-    <p>{{ 'orders.history.empty' | mfTranslate }}</p>
-  } @else {
-    <ul class="history">
-      @for (order of store.orders(); track order.id) {
-        <li>
-          <strong>{{ order.id }}</strong>
-          <span>{{ order.placedAt | mfDate: locale() : true }}</span>
-          <span>{{ 'orders.items' | mfTranslate: { count: order.lines.length } }}</span>
-          <span class="amount">{{ order.total | mfMoney: locale() }}</span>
-        </li>
+<div class="layout">
+  <section class="history" aria-labelledby="history-title">
+    <div class="section-head">
+      <h2 id="history-title">{{ 'orders.history' | mfTranslate }}</h2>
+      @if (canSeed()) {
+        <button type="button" class="btn sm" (click)="seed()">
+          <mf-icon name="zap" [size]="14" />
+          {{ 'orders.seed' | mfTranslate }}
+        </button>
       }
-    </ul>
-  }
-</section>
+    </div>
+
+    @if (store.orders().length === 0) {
+      <div class="card empty-state">
+        <mf-icon name="receipt" [size]="32" />
+        <p>{{ 'orders.history.empty' | mfTranslate }}</p>
+      </div>
+    } @else {
+      <ul class="orders">
+        @for (order of store.orders(); track order.id) {
+          <li class="card order">
+            <details>
+              <summary>
+                <span class="order-main">
+                  <strong class="order-id">{{ order.id }}</strong>
+                  <span class="order-date">{{ order.placedAt | mfDate: locale() : true }}</span>
+                </span>
+                <span class="badge">{{
+                  'orders.items' | mfTranslate: { count: order.lines.length }
+                }}</span>
+                <span class="order-total">{{ order.total | mfMoney: locale() }}</span>
+                <span class="chevron" aria-hidden="true"><mf-icon name="arrow" [size]="16" /></span>
+              </summary>
+              <ul class="lines">
+                @for (line of order.lines; track line.productId) {
+                  <li>
+                    <span class="line-name">{{ line.name }}</span>
+                    <span class="line-qty"
+                      >{{ line.quantity }} &times; {{ line.price | mfMoney: locale() }}</span
+                    >
+                    <span class="line-sub">{{
+                      line.price * line.quantity | mfMoney: locale()
+                    }}</span>
+                  </li>
+                }
+              </ul>
+            </details>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  <aside class="cart card" aria-labelledby="cart-title">
+    <h2 id="cart-title">
+      <mf-icon name="cart" [size]="18" />
+      {{ 'orders.cart' | mfTranslate }}
+      @if (cart.count() > 0) {
+        <span class="badge">{{ cart.count() }}</span>
+      }
+    </h2>
+
+    @if (cart.lines().length === 0) {
+      <div class="empty-state compact">
+        <mf-icon name="cart" [size]="32" />
+        <p>{{ 'orders.cart.empty' | mfTranslate }}</p>
+        <a routerLink="/catalog" class="catalog-link">{{ 'orders.cart.browse' | mfTranslate }}</a>
+      </div>
+    } @else {
+      <ul class="cart-lines">
+        @for (line of cart.lines(); track line.productId) {
+          <li>
+            <div class="cart-info">
+              <span class="cart-name">{{ line.name }}</span>
+              <span class="cart-unit">{{ line.price | mfMoney: locale() }}</span>
+            </div>
+            <div class="stepper">
+              @if (line.quantity === 1) {
+                <button
+                  type="button"
+                  class="btn icon sm"
+                  [attr.aria-label]="'orders.remove' | mfTranslate: { name: line.name }"
+                  (click)="cart.remove(line.productId)"
+                >
+                  <mf-icon name="trash" [size]="14" />
+                </button>
+              }
+              <span class="qty" [attr.aria-label]="'orders.col.qty' | mfTranslate">{{
+                line.quantity
+              }}</span>
+              <button
+                type="button"
+                class="btn icon sm"
+                [attr.aria-label]="'orders.increase' | mfTranslate: { name: line.name }"
+                (click)="cart.add(line)"
+              >
+                <mf-icon name="plus" [size]="14" />
+              </button>
+            </div>
+            <span class="cart-sub">{{ line.price * line.quantity | mfMoney: locale() }}</span>
+            @if (line.quantity > 1) {
+              <button
+                type="button"
+                class="btn ghost icon sm remove"
+                [attr.aria-label]="'orders.remove' | mfTranslate: { name: line.name }"
+                (click)="cart.remove(line.productId)"
+              >
+                <mf-icon name="trash" [size]="14" />
+              </button>
+            }
+          </li>
+        }
+      </ul>
+
+      <dl class="totals">
+        <div>
+          <dt>{{ 'orders.col.subtotal' | mfTranslate }}</dt>
+          <dd>{{ cart.total() | mfMoney: locale() }}</dd>
+        </div>
+        <div class="grand">
+          <dt>{{ 'orders.total' | mfTranslate }}</dt>
+          <dd>{{ cart.total() | mfMoney: locale() }}</dd>
+        </div>
+      </dl>
+
+      <button type="button" class="btn primary checkout" (click)="checkout()">
+        <mf-icon name="check" [size]="18" />
+        {{ 'orders.checkout' | mfTranslate }}
+      </button>
+    }
+  </aside>
+</div>

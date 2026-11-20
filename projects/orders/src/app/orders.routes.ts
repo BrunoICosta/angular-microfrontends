@@ -10,7 +10,9 @@ export const ORDERS_ROUTES: Routes = [
     path: '',
     providers: [
       OrdersStore,
-      provideEnvironmentInitializer(() => inject(I18nService).register('orders', ORDERS_TRANSLATIONS)),
+      provideEnvironmentInitializer(() =>
+        inject(I18nService).register('orders', ORDERS_TRANSLATIONS),
+      ),
     ],
     loadComponent: () => import('./orders-page.component').then((m) => m.OrdersPageComponent),
   },
