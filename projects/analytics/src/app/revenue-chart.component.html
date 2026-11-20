@@ -1,0 +1,92 @@
+<svg
+  class="chart"
+  role="group"
+  [attr.aria-label]="label()"
+  [attr.viewBox]="'0 0 ' + width + ' ' + height"
+>
+  <defs>
+    <linearGradient id="mf-analytics-bar" x1="0" y1="0" x2="0" y2="1">
+      <stop class="stop-top" offset="0" />
+      <stop class="stop-bottom" offset="1" />
+    </linearGradient>
+  </defs>
+
+  @for (tick of ticks(); track tick.value) {
+    <line class="grid" [attr.x1]="left" [attr.x2]="right" [attr.y1]="tick.y" [attr.y2]="tick.y" />
+    <text class="axis y" [attr.x]="left - 8" [attr.y]="tick.y + 4" text-anchor="end">
+      {{ tick.value | mfMoney: locale() : 0 }}
+    </text>
+  }
+
+  @for (bar of bars(); track bar.day) {
+    <g
+      class="bar"
+      role="img"
+      tabindex="0"
+      [class.today]="bar.today"
+      [class.active]="active() === bar.index"
+      [attr.aria-label]="
+        (bar.day | mfDate: locale()) + ': ' + (bar.revenue | mfMoney: locale() : 0)
+      "
+      (mouseenter)="active.set(bar.index)"
+      (mouseleave)="active.set(null)"
+      (focus)="active.set(bar.index)"
+      (blur)="active.set(null)"
+    >
+      <title>{{ bar.day | mfDate: locale() }}: {{ bar.revenue | mfMoney: locale() : 0 }}</title>
+      <rect
+        class="hit"
+        [attr.x]="bar.x - 3"
+        y="0"
+        [attr.width]="bar.width + 6"
+        [attr.height]="baseline"
+      />
+      <rect
+        class="fill"
+        [attr.x]="bar.x"
+        [attr.y]="bar.y"
+        [attr.width]="bar.width"
+        [attr.height]="bar.height"
+        rx="3"
+      />
+    </g>
+    <text
+      class="axis x"
+      [class.minor]="!bar.major"
+      [class.today]="bar.today"
+      [attr.x]="bar.center"
+      [attr.y]="height - 8"
+      text-anchor="middle"
+    >
+      {{ bar.day | mfDate: locale() : false : true }}
+    </text>
+  }
+
+  @if (tooltip(); as tip) {
+    <g class="tooltip" aria-hidden="true" pointer-events="none">
+      <rect
+        [attr.x]="tip.x"
+        [attr.y]="tip.y"
+        [attr.width]="tooltipSize.width"
+        [attr.height]="tooltipSize.height"
+        rx="6"
+      />
+      <text
+        [attr.x]="tip.x + tooltipSize.width / 2"
+        [attr.y]="tip.y + 16"
+        text-anchor="middle"
+        class="tip-day"
+      >
+        {{ tip.day | mfDate: locale() }}
+      </text>
+      <text
+        [attr.x]="tip.x + tooltipSize.width / 2"
+        [attr.y]="tip.y + 32"
+        text-anchor="middle"
+        class="tip-value"
+      >
+        {{ tip.revenue | mfMoney: locale() : 0 }}
+      </text>
+    </g>
+  }
+</svg>

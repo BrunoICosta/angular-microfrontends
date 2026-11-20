@@ -1,46 +1,227 @@
-.kpis {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: 1rem;
-  margin: 0 0 2rem;
+:host {
+  display: block;
+}
 
-  div {
-    padding: 1rem;
-    border: 1px solid var(--mf-border);
-    border-radius: var(--mf-radius);
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+}
+
+.live .dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .live .dot {
+    animation: pulse 2s ease-in-out infinite;
   }
 
-  dt {
-    color: var(--mf-muted);
-    font-size: 0.875rem;
-  }
-
-  dd {
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 700;
+  @keyframes pulse {
+    50% {
+      opacity: 0.3;
+    }
   }
 }
 
-.chart {
-  width: 100%;
-  height: 10rem;
-  fill: var(--mf-accent);
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--mf-radius-lg);
+  background: var(--mf-accent-soft);
+  color: var(--mf-accent);
+}
+
+.empty-state {
+  h2 {
+    margin: 0.25rem 0 0;
+    color: var(--mf-text);
+    font-size: 1.125rem;
+  }
+
+  p {
+    max-width: 32rem;
+    margin: 0;
+  }
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.kpi {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 1.125rem;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--mf-radius);
+  background: var(--mf-accent-soft);
+  color: var(--mf-accent);
+}
+
+.kpi-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+
+  .label {
+    flex-basis: 100%;
+    color: var(--mf-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .value {
+    flex-basis: 100%;
+    font-size: 1.625rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .hint {
+    color: var(--mf-muted);
+    font-size: 0.75rem;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem;
+}
+
+@media (max-width: 60rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.chart-card,
+.top-card {
+  min-width: 0;
+}
+
+details {
+  margin-top: 1rem;
+  color: var(--mf-muted);
+  font-size: 0.875rem;
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
 }
 
 table {
   width: 100%;
+  margin-top: 0.5rem;
   border-collapse: collapse;
-  margin-bottom: 1rem;
 
   th,
   td {
-    text-align: left;
-    padding: 0.5rem;
+    padding: 0.4rem 0.5rem;
     border-bottom: 1px solid var(--mf-border);
+    text-align: left;
   }
 }
 
-details {
-  margin: 0.5rem 0 1.5rem;
+.top {
+  display: grid;
+  gap: 1.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .rank {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--mf-hover);
+    color: var(--mf-muted);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  li:first-child .rank {
+    background: var(--mf-accent-soft);
+    color: var(--mf-accent);
+  }
+
+  .info {
+    display: grid;
+    flex: 1;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .name {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .amount {
+    flex: none;
+    font-weight: 700;
+  }
+
+  .track {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--mf-hover);
+    overflow: hidden;
+  }
+
+  .bar {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--mf-gradient);
+  }
+
+  .units {
+    color: var(--mf-muted);
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .top .bar {
+    transition: width 0.4s ease-out;
+  }
 }

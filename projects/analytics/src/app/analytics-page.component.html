@@ -1,79 +1,105 @@
-<section class="card">
-  <h1>{{ 'analytics.title' | mfTranslate }}</h1>
+<header class="page-header">
+  <div>
+    <h1>{{ 'analytics.title' | mfTranslate }}</h1>
+    <p>{{ 'analytics.subtitle' | mfTranslate }}</p>
+  </div>
+  <span class="badge success live" role="status">
+    <span class="dot" aria-hidden="true"></span>
+    {{ store.eventCount() }} {{ 'analytics.live' | mfTranslate }}
+  </span>
+</header>
 
-  @if (!store.hasData()) {
+@if (!store.hasData()) {
+  <section class="card empty-state">
+    <span class="empty-icon"><mf-icon name="chart" [size]="28" /></span>
+    <h2>{{ 'analytics.empty.title' | mfTranslate }}</h2>
     <p>{{ 'analytics.empty' | mfTranslate }}</p>
-  } @else {
-    <dl class="kpis">
-      <div>
-        <dt>{{ 'analytics.kpi.revenue' | mfTranslate }}</dt>
-        <dd>{{ store.kpis().revenue | mfMoney: locale() : 0 }}</dd>
-      </div>
-      <div>
-        <dt>{{ 'analytics.kpi.orders' | mfTranslate }}</dt>
-        <dd>{{ store.kpis().orders }}</dd>
-      </div>
-      <div>
-        <dt>{{ 'analytics.kpi.items' | mfTranslate }}</dt>
-        <dd>{{ store.kpis().itemsSold }}</dd>
-      </div>
-      <div>
-        <dt>{{ 'analytics.kpi.ticket' | mfTranslate }}</dt>
-        <dd>{{ store.kpis().averageTicket | mfMoney: locale() : 0 }}</dd>
-      </div>
-    </dl>
-
-    <h2>{{ 'analytics.daily' | mfTranslate }}</h2>
-    <svg
-      class="chart"
-      role="img"
-      [attr.aria-label]="'analytics.daily.label' | mfTranslate"
-      [attr.viewBox]="'0 0 100 ' + chartHeight"
-      preserveAspectRatio="none"
-    >
-      @for (bar of bars(); track bar.day) {
-        <rect [attr.x]="bar.x" [attr.y]="bar.y" [attr.width]="bar.width" [attr.height]="bar.height" rx="0.6" />
-      }
-    </svg>
-
-    <details>
-      <summary>{{ 'analytics.col.revenue' | mfTranslate }}</summary>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{{ 'analytics.col.day' | mfTranslate }}</th>
-            <th scope="col">{{ 'analytics.col.revenue' | mfTranslate }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (point of store.daily(); track point.day) {
-            <tr>
-              <td>{{ point.day | mfDate: locale() }}</td>
-              <td>{{ point.revenue | mfMoney: locale() : 0 }}</td>
-            </tr>
+  </section>
+} @else {
+  <ul class="kpis">
+    @for (card of cards(); track card.key) {
+      <li class="card kpi">
+        <span class="tile"><mf-icon [name]="card.icon" [size]="20" /></span>
+        <div class="kpi-body">
+          <span class="label">{{ 'analytics.kpi.' + card.key | mfTranslate }}</span>
+          <strong class="value">
+            @if (card.money) {
+              {{ card.value | mfMoney: locale() : 0 }}
+            } @else {
+              {{ card.value }}
+            }
+          </strong>
+          @if (card.delta; as delta) {
+            <span
+              class="badge"
+              [class.success]="tone(delta) === 'success'"
+              [class.danger]="tone(delta) === 'danger'"
+              [class.neutral]="tone(delta) === 'neutral'"
+            >
+              @if (delta.percentage === null) {
+                {{ 'analytics.delta.new' | mfTranslate }}
+              } @else {
+                {{ formatDelta(delta) }}
+              }
+            </span>
+            <span class="hint">{{ 'analytics.delta.vs' | mfTranslate }}</span>
           }
-        </tbody>
-      </table>
-    </details>
+        </div>
+      </li>
+    }
+  </ul>
 
-    <h2>{{ 'analytics.top' | mfTranslate }}</h2>
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">{{ 'analytics.col.product' | mfTranslate }}</th>
-          <th scope="col">{{ 'analytics.col.units' | mfTranslate }}</th>
-          <th scope="col">{{ 'analytics.col.revenue' | mfTranslate }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (product of store.top(); track product.productId) {
-          <tr>
-            <td>{{ product.name }}</td>
-            <td>{{ product.units }}</td>
-            <td>{{ product.revenue | mfMoney: locale() : 0 }}</td>
-          </tr>
+  <div class="grid">
+    <section class="card chart-card">
+      <h2>{{ 'analytics.daily' | mfTranslate }}</h2>
+      <mf-revenue-chart
+        [points]="store.daily()"
+        [locale]="locale()"
+        [label]="'analytics.daily.label' | mfTranslate"
+      />
+
+      <details>
+        <summary>{{ 'analytics.table' | mfTranslate }}</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'analytics.col.day' | mfTranslate }}</th>
+              <th scope="col">{{ 'analytics.col.revenue' | mfTranslate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (point of store.daily(); track point.day) {
+              <tr>
+                <td>{{ point.day | mfDate: locale() }}</td>
+                <td>{{ point.revenue | mfMoney: locale() : 0 }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="card top-card">
+      <h2>{{ 'analytics.top' | mfTranslate }}</h2>
+      <ol class="top">
+        @for (product of store.top(); track product.productId; let rank = $index) {
+          <li>
+            <span class="rank">{{ rank + 1 }}</span>
+            <div class="info">
+              <div class="row">
+                <span class="name">{{ product.name }}</span>
+                <span class="amount">{{ product.revenue | mfMoney: locale() : 0 }}</span>
+              </div>
+              <div class="track" aria-hidden="true">
+                <span class="bar" [style.width.%]="(product.revenue / maxRevenue()) * 100"></span>
+              </div>
+              <span class="units"
+                >{{ product.units }} {{ 'analytics.col.units' | mfTranslate }}</span
+              >
+            </div>
+          </li>
         }
-      </tbody>
-    </table>
-  }
-</section>
+      </ol>
+    </section>
+  </div>
+}

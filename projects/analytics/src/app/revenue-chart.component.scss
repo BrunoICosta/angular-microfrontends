@@ -1,0 +1,100 @@
+:host {
+  display: block;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+.stop-top {
+  stop-color: var(--mf-accent);
+}
+
+.stop-bottom {
+  stop-color: var(--mf-accent-strong);
+  stop-opacity: 0.45;
+}
+
+.grid {
+  stroke: var(--mf-border);
+  stroke-dasharray: 3 4;
+}
+
+.axis {
+  fill: var(--mf-muted);
+  font-size: 11px;
+
+  &.today {
+    fill: var(--mf-text);
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 40rem) {
+  .axis.x.minor {
+    display: none;
+  }
+}
+
+.bar {
+  cursor: pointer;
+  outline: none;
+
+  .hit {
+    fill: transparent;
+  }
+
+  .fill {
+    fill: url('#mf-analytics-bar');
+    opacity: 0.6;
+  }
+
+  &.today .fill {
+    opacity: 1;
+  }
+
+  &.active .fill,
+  &:hover .fill {
+    opacity: 1;
+  }
+
+  &:focus-visible .fill {
+    stroke: var(--mf-text);
+    stroke-width: 2;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar .fill {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: grow 0.5s ease-out both;
+    transition: opacity 0.15s;
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+}
+
+.tooltip {
+  rect {
+    fill: var(--mf-text);
+  }
+
+  text {
+    fill: var(--mf-surface);
+    font-size: 11px;
+  }
+
+  .tip-value {
+    font-size: 13px;
+    font-weight: 700;
+  }
+}

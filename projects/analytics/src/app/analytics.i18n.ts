@@ -3,7 +3,8 @@ import { Translations } from '@mf/shared';
 export const ANALYTICS_TRANSLATIONS: Translations = {
   'pt-BR': {
     'analytics.title': 'Análises',
-    'analytics.empty': 'Sem dados ainda. Finalize pedidos (ou gere pedidos de demonstração como administrador) para ver os indicadores.',
+    'analytics.empty':
+      'Sem dados ainda. Finalize pedidos (ou gere pedidos de demonstração como administrador) para ver os indicadores.',
     'analytics.kpi.revenue': 'Receita',
     'analytics.kpi.orders': 'Pedidos',
     'analytics.kpi.items': 'Itens vendidos',
@@ -15,10 +16,17 @@ export const ANALYTICS_TRANSLATIONS: Translations = {
     'analytics.col.units': 'Unidades',
     'analytics.col.revenue': 'Receita',
     'analytics.col.day': 'Dia',
+    'analytics.subtitle': 'Últimos 14 dias',
+    'analytics.live': 'eventos recebidos',
+    'analytics.empty.title': 'Nenhum dado ainda',
+    'analytics.delta.new': 'Novo',
+    'analytics.delta.vs': 'vs. 7 dias anteriores',
+    'analytics.table': 'Ver dados em tabela',
   },
   en: {
     'analytics.title': 'Analytics',
-    'analytics.empty': 'No data yet. Place orders (or generate demo orders as an admin) to see the metrics.',
+    'analytics.empty':
+      'No data yet. Place orders (or generate demo orders as an admin) to see the metrics.',
     'analytics.kpi.revenue': 'Revenue',
     'analytics.kpi.orders': 'Orders',
     'analytics.kpi.items': 'Items sold',
@@ -30,5 +38,11 @@ export const ANALYTICS_TRANSLATIONS: Translations = {
     'analytics.col.units': 'Units',
     'analytics.col.revenue': 'Revenue',
     'analytics.col.day': 'Day',
+    'analytics.subtitle': 'Last 14 days',
+    'analytics.live': 'events received',
+    'analytics.empty.title': 'No data yet',
+    'analytics.delta.new': 'New',
+    'analytics.delta.vs': 'vs. previous 7 days',
+    'analytics.table': 'View data as table',
   },
 };

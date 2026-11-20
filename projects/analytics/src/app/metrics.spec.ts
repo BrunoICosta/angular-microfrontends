@@ -1,6 +1,13 @@
 import { Order } from '@mf/shared';
 import { describe, expect, it } from 'vitest';
-import { computeKpis, dailyRevenue, topProducts } from './metrics';
+import {
+  computeKpis,
+  dailyRevenue,
+  niceCeil,
+  percentageChange,
+  periodComparison,
+  topProducts,
+} from './metrics';
 
 const DAY = 86_400_000;
 const NOW = 20 * DAY + 5_000;
@@ -25,7 +32,12 @@ const orders: readonly Order[] = [
 
 describe('metrics', () => {
   it('computes kpis and tolerates an empty list', () => {
-    expect(computeKpis(orders)).toEqual({ revenue: 400, orders: 2, itemsSold: 5, averageTicket: 200 });
+    expect(computeKpis(orders)).toEqual({
+      revenue: 400,
+      orders: 2,
+      itemsSold: 5,
+      averageTicket: 200,
+    });
     expect(computeKpis([]).averageTicket).toBe(0);
   });
 
@@ -46,5 +58,55 @@ describe('metrics', () => {
   it('ignores orders outside the window', () => {
     const old: Order = { ...orders[0], placedAt: NOW - 30 * DAY };
     expect(dailyRevenue([old], NOW, 5).every((p) => p.revenue === 0)).toBe(true);
+  });
+
+  it('compares the last 7 days with the previous 7', () => {
+    const old: Order = { ...orders[0], id: 'o3', placedAt: NOW - 9 * DAY, total: 50 };
+    const result = periodComparison([...orders, old], NOW);
+
+    expect(result.revenue).toEqual({ current: 400, previous: 50, percentage: 700 });
+    expect(result.orders).toEqual({ current: 2, previous: 1, percentage: 100 });
+  });
+
+  it('handles an empty previous period', () => {
+    const result = periodComparison(orders, NOW);
+    expect(result.revenue.previous).toBe(0);
+    expect(result.revenue.percentage).toBeNull();
+    expect(percentageChange(0, 0)).toBe(0);
+    expect(percentageChange(50, 100)).toBe(-50);
+  });
+
+  it('rounds the axis maximum up to a nice number', () => {
+    expect(niceCeil(0)).toBe(1);
+    expect(niceCeil(87)).toBe(100);
+    expect(niceCeil(1200)).toBe(2000);
+    expect(niceCeil(2300)).toBe(2500);
+    expect(niceCeil(4100)).toBe(5000);
+    expect(niceCeil(5000)).toBe(5000);
+  });
+
+  it('compares the last 7 days with the previous 7', () => {
+    const old: Order = { ...orders[0], id: 'o3', placedAt: NOW - 9 * DAY, total: 50 };
+    const result = periodComparison([...orders, old], NOW);
+
+    expect(result.revenue).toEqual({ current: 400, previous: 50, percentage: 700 });
+    expect(result.orders).toEqual({ current: 2, previous: 1, percentage: 100 });
+  });
+
+  it('handles an empty previous period', () => {
+    const result = periodComparison(orders, NOW);
+    expect(result.revenue.previous).toBe(0);
+    expect(result.revenue.percentage).toBeNull();
+    expect(percentageChange(0, 0)).toBe(0);
+    expect(percentageChange(50, 100)).toBe(-50);
+  });
+
+  it('rounds the axis maximum up to a nice number', () => {
+    expect(niceCeil(0)).toBe(1);
+    expect(niceCeil(87)).toBe(100);
+    expect(niceCeil(1200)).toBe(2000);
+    expect(niceCeil(2300)).toBe(2500);
+    expect(niceCeil(4100)).toBe(5000);
+    expect(niceCeil(5000)).toBe(5000);
   });
 });
