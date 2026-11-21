@@ -106,6 +106,15 @@
           "options": {
             "port": 4200
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/shell/**/*.ts",
+              "projects/shell/**/*.html"
+            ]
+          }
         }
       }
     },
@@ -208,6 +217,15 @@
           "defaultConfiguration": "development",
           "options": {
             "port": 4201
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/catalog/**/*.ts",
+              "projects/catalog/**/*.html"
+            ]
           }
         }
       }
@@ -312,6 +330,15 @@
           "options": {
             "port": 4202
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/orders/**/*.ts",
+              "projects/orders/**/*.html"
+            ]
+          }
         }
       }
     },
@@ -415,6 +442,15 @@
           "options": {
             "port": 4203
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/analytics/**/*.ts",
+              "projects/analytics/**/*.html"
+            ]
+          }
         }
       }
     },
@@ -440,6 +476,15 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "projects/shared/tsconfig.spec.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/shared/**/*.ts",
+              "projects/shared/**/*.html"
+            ]
           }
         }
       }
