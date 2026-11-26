@@ -3,16 +3,11 @@
     <h1>{{ 'orders.title' | mfTranslate }}</h1>
     <p>{{ 'orders.subtitle' | mfTranslate }}</p>
   </div>
-  <div class="summary">
-    <span class="badge neutral">
-      <mf-icon name="receipt" [size]="14" />
-      {{ 'orders.summary.orders' | mfTranslate: { count: store.orders().length } }}
-    </span>
-    <span class="badge success">
-      <mf-icon name="dollar" [size]="14" />
-      {{ 'orders.summary.revenue' | mfTranslate }}: {{ revenue() | mfMoney: locale() }}
-    </span>
-  </div>
+  <p class="summary">
+    {{ 'orders.summary.orders' | mfTranslate: { count: store.orders().length } }}
+    <span aria-hidden="true">·</span>
+    {{ 'orders.summary.revenue' | mfTranslate }}: {{ revenue() | mfMoney: locale() }}
+  </p>
 </header>
 
 <div class="layout">
@@ -21,7 +16,7 @@
       <h2 id="history-title">{{ 'orders.history' | mfTranslate }}</h2>
       @if (canSeed()) {
         <button type="button" class="btn sm" (click)="seed()">
-          <mf-icon name="zap" [size]="14" />
+          <mf-icon name="plus" [size]="16" />
           {{ 'orders.seed' | mfTranslate }}
         </button>
       }
@@ -70,10 +65,9 @@
 
   <aside class="cart card" aria-labelledby="cart-title">
     <h2 id="cart-title">
-      <mf-icon name="cart" [size]="18" />
       {{ 'orders.cart' | mfTranslate }}
       @if (cart.count() > 0) {
-        <span class="badge">{{ cart.count() }}</span>
+        <span class="count">{{ cart.count() }}</span>
       }
     </h2>
 
@@ -99,7 +93,7 @@
                   [attr.aria-label]="'orders.remove' | mfTranslate: { name: line.name }"
                   (click)="cart.remove(line.productId)"
                 >
-                  <mf-icon name="trash" [size]="14" />
+                  <mf-icon name="trash" [size]="16" />
                 </button>
               }
               <span class="qty" [attr.aria-label]="'orders.col.qty' | mfTranslate">{{
@@ -111,7 +105,7 @@
                 [attr.aria-label]="'orders.increase' | mfTranslate: { name: line.name }"
                 (click)="cart.add(line)"
               >
-                <mf-icon name="plus" [size]="14" />
+                <mf-icon name="plus" [size]="16" />
               </button>
             </div>
             <span class="cart-sub">{{ line.price * line.quantity | mfMoney: locale() }}</span>
@@ -122,7 +116,7 @@
                 [attr.aria-label]="'orders.remove' | mfTranslate: { name: line.name }"
                 (click)="cart.remove(line.productId)"
               >
-                <mf-icon name="trash" [size]="14" />
+                <mf-icon name="trash" [size]="16" />
               </button>
             }
           </li>
@@ -141,7 +135,6 @@
       </dl>
 
       <button type="button" class="btn primary checkout" (click)="checkout()">
-        <mf-icon name="check" [size]="18" />
         {{ 'orders.checkout' | mfTranslate }}
       </button>
     }

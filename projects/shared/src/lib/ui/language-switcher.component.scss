@@ -3,28 +3,29 @@
   align-items: center;
   gap: 2px;
   padding: 2px;
-  border: 1px solid var(--mf-border);
-  border-radius: 999px;
+  border: 1px solid var(--mf-border-strong);
+  border-radius: var(--mf-radius);
   background: var(--mf-surface);
 }
 
 .option {
   display: inline-grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 2.25rem;
+  height: 1.75rem;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--mf-radius-sm);
   background: transparent;
   cursor: pointer;
+  transition: background-color 150ms var(--mf-ease);
 
   mf-flag {
     opacity: 0.55;
     filter: grayscale(0.7);
     transition:
-      opacity 0.15s,
-      filter 0.15s;
+      opacity 150ms var(--mf-ease),
+      filter 150ms var(--mf-ease);
   }
 
   &:hover,
@@ -37,16 +38,14 @@
     }
   }
 
-  /* Selected: full color plus a ring, so the state is not conveyed by color alone. */
+  /* Selected: full color plus a surface step, so the state is not conveyed by color alone. */
   &[aria-checked='true'] {
-    background: var(--mf-accent-soft);
+    background: var(--mf-surface-2);
+    box-shadow: inset 0 0 0 1px var(--mf-border-strong);
 
     mf-flag {
       opacity: 1;
       filter: none;
-      box-shadow:
-        0 0 0 2px var(--mf-surface),
-        0 0 0 4px var(--mf-accent);
     }
   }
 }

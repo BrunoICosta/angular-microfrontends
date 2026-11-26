@@ -20,7 +20,7 @@ export const ANALYTICS_TRANSLATIONS: Translations = {
     'analytics.live': 'eventos recebidos',
     'analytics.empty.title': 'Nenhum dado ainda',
     'analytics.delta.new': 'Novo',
-    'analytics.delta.vs': 'vs. 7 dias anteriores',
+    'analytics.delta.vs': 'vs 7 dias anteriores',
     'analytics.table': 'Ver dados em tabela',
   },
   en: {
@@ -42,7 +42,7 @@ export const ANALYTICS_TRANSLATIONS: Translations = {
     'analytics.live': 'events received',
     'analytics.empty.title': 'No data yet',
     'analytics.delta.new': 'New',
-    'analytics.delta.vs': 'vs. previous 7 days',
+    'analytics.delta.vs': 'vs previous 7 days',
     'analytics.table': 'View data as table',
   },
 };

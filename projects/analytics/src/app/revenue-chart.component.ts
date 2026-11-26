@@ -4,9 +4,9 @@ import { DailyPoint, niceCeil } from './metrics';
 
 const WIDTH = 480;
 const HEIGHT = 240;
-const MARGIN = { top: 12, right: 8, bottom: 26, left: 52 };
+const MARGIN = { top: 12, right: 8, bottom: 26, left: 84 };
 const TICKS = 4;
-const TOOLTIP = { width: 116, height: 40 };
+const TOOLTIP = { width: 124, height: 40 };
 
 @Component({
   selector: 'mf-revenue-chart',
@@ -55,7 +55,7 @@ export class RevenueChartComponent {
         y: this.baseline - height,
         height,
         today: index === points.length - 1,
-        /** Narrow screens show every third label, always including today. */
+        /** Only every third label is shown, always including today. */
         major: (points.length - 1 - index) % 3 === 0,
       };
     });

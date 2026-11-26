@@ -4,7 +4,7 @@
     <p>{{ 'catalog.subtitle' | mfTranslate }}</p>
   </div>
   <p class="cart-pill" [attr.aria-label]="'catalog.cart' | mfTranslate: { count: cart.count() }">
-    <mf-icon name="cart" [size]="18" />
+    <mf-icon name="cart" [size]="16" />
     <span>{{ 'catalog.cartItems' | mfTranslate: { count: cart.count() } }}</span>
     <strong>{{ cart.total() | mfMoney: locale() }}</strong>
   </p>
@@ -15,7 +15,7 @@
     <label class="field">
       <span>{{ 'catalog.search' | mfTranslate }}</span>
       <span class="search-box">
-        <mf-icon name="search" [size]="18" />
+        <mf-icon name="search" [size]="16" />
         <input type="search" [value]="store.query()" (input)="onQuery($event)" />
       </span>
     </label>
@@ -62,13 +62,8 @@
 } @else {
   <ul class="grid">
     @for (product of store.visible(); track product.id) {
-      <li class="product" [style.--hue]="styleOf(product.category).hue">
-        <div class="top">
-          <span class="tile"><mf-icon [name]="styleOf(product.category).icon" [size]="24" /></span>
-          <span class="badge category">{{
-            'catalog.category.' + product.category | mfTranslate
-          }}</span>
-        </div>
+      <li class="product">
+        <span class="category">{{ 'catalog.category.' + product.category | mfTranslate }}</span>
         <h2>{{ product.name }}</h2>
         <p class="price">{{ product.price | mfMoney: locale() }}</p>
         @if (product.stock < 10) {
@@ -76,16 +71,12 @@
             'catalog.stock.low' | mfTranslate: { count: product.stock }
           }}</span>
         } @else {
-          <span
-            class="badge"
-            [class.success]="product.stock >= 20"
-            [class.neutral]="product.stock < 20"
-          >
-            {{ 'catalog.stock.ok' | mfTranslate: { count: product.stock } }}
-          </span>
+          <span class="stock">{{
+            'catalog.stock.ok' | mfTranslate: { count: product.stock }
+          }}</span>
         }
-        <button type="button" class="btn primary add" (click)="add(product)">
-          <mf-icon name="cart" [size]="18" />
+        <button type="button" class="btn add" (click)="add(product)">
+          <mf-icon name="cart" [size]="16" />
           {{ 'catalog.add' | mfTranslate }}
         </button>
       </li>

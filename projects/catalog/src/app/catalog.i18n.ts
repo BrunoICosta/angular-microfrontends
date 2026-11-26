@@ -3,7 +3,7 @@ import { Translations } from '@mf/shared';
 export const CATALOG_TRANSLATIONS: Translations = {
   'pt-BR': {
     'catalog.title': 'Catálogo',
-    'catalog.subtitle': 'Explore os produtos e monte seu pedido.',
+    'catalog.subtitle': 'Explore os produtos e monte seu pedido',
     'catalog.search': 'Buscar produto',
     'catalog.category': 'Categoria',
     'catalog.categories': 'Filtros do catálogo',
@@ -22,7 +22,7 @@ export const CATALOG_TRANSLATIONS: Translations = {
     'catalog.stock.low': 'Estoque baixo: {count}',
     'catalog.add': 'Adicionar ao carrinho',
     'catalog.added': '{name} adicionado ao carrinho',
-    'catalog.empty': 'Nenhum produto encontrado.',
+    'catalog.empty': 'Nenhum produto encontrado',
     'catalog.empty.title': 'Nada por aqui',
     'catalog.clear': 'Limpar filtros',
     'catalog.cart': 'Carrinho: {count}',
@@ -30,7 +30,7 @@ export const CATALOG_TRANSLATIONS: Translations = {
   },
   en: {
     'catalog.title': 'Catalog',
-    'catalog.subtitle': 'Browse products and build your order.',
+    'catalog.subtitle': 'Browse products and build your order',
     'catalog.search': 'Search product',
     'catalog.category': 'Category',
     'catalog.categories': 'Catalog filters',
@@ -49,7 +49,7 @@ export const CATALOG_TRANSLATIONS: Translations = {
     'catalog.stock.low': 'Low stock: {count}',
     'catalog.add': 'Add to cart',
     'catalog.added': '{name} added to cart',
-    'catalog.empty': 'No products found.',
+    'catalog.empty': 'No products found',
     'catalog.empty.title': 'Nothing here',
     'catalog.clear': 'Clear filters',
     'catalog.cart': 'Cart: {count} items',

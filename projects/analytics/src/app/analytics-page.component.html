@@ -3,15 +3,15 @@
     <h1>{{ 'analytics.title' | mfTranslate }}</h1>
     <p>{{ 'analytics.subtitle' | mfTranslate }}</p>
   </div>
-  <span class="badge success live" role="status">
+  <p class="live" role="status">
     <span class="dot" aria-hidden="true"></span>
     {{ store.eventCount() }} {{ 'analytics.live' | mfTranslate }}
-  </span>
+  </p>
 </header>
 
 @if (!store.hasData()) {
   <section class="card empty-state">
-    <span class="empty-icon"><mf-icon name="chart" [size]="28" /></span>
+    <mf-icon name="chart" [size]="32" />
     <h2>{{ 'analytics.empty.title' | mfTranslate }}</h2>
     <p>{{ 'analytics.empty' | mfTranslate }}</p>
   </section>
@@ -19,23 +19,17 @@
   <ul class="kpis">
     @for (card of cards(); track card.key) {
       <li class="card kpi">
-        <span class="tile"><mf-icon [name]="card.icon" [size]="20" /></span>
         <div class="kpi-body">
           <span class="label">{{ 'analytics.kpi.' + card.key | mfTranslate }}</span>
           <strong class="value">
             @if (card.money) {
-              {{ card.value | mfMoney: locale() : 0 }}
+              {{ card.value | mfMoney: locale() }}
             } @else {
               {{ card.value }}
             }
           </strong>
           @if (card.delta; as delta) {
-            <span
-              class="badge"
-              [class.success]="tone(delta) === 'success'"
-              [class.danger]="tone(delta) === 'danger'"
-              [class.neutral]="tone(delta) === 'neutral'"
-            >
+            <span class="delta" [class]="'delta ' + tone(delta)">
               @if (delta.percentage === null) {
                 {{ 'analytics.delta.new' | mfTranslate }}
               } @else {
@@ -71,7 +65,7 @@
             @for (point of store.daily(); track point.day) {
               <tr>
                 <td>{{ point.day | mfDate: locale() }}</td>
-                <td>{{ point.revenue | mfMoney: locale() : 0 }}</td>
+                <td>{{ point.revenue | mfMoney: locale() }}</td>
               </tr>
             }
           </tbody>
@@ -88,10 +82,10 @@
             <div class="info">
               <div class="row">
                 <span class="name">{{ product.name }}</span>
-                <span class="amount">{{ product.revenue | mfMoney: locale() : 0 }}</span>
+                <span class="amount">{{ product.revenue | mfMoney: locale() }}</span>
               </div>
               <div class="track" aria-hidden="true">
-                <span class="bar" [style.width.%]="(product.revenue / maxRevenue()) * 100"></span>
+                <span class="bar" [style.--share]="product.revenue / maxRevenue()"></span>
               </div>
               <span class="units"
                 >{{ product.units }} {{ 'analytics.col.units' | mfTranslate }}</span

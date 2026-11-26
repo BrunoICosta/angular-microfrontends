@@ -4,7 +4,7 @@
   <div class="layout">
     <aside class="sidebar" [class.open]="menuOpen()">
       <a class="brand" routerLink="/home" (click)="closeMenu()">
-        <span class="logo"><mf-icon name="layers" [size]="20" /></span>
+        <span class="logo"><mf-icon name="layers" [size]="18" /></span>
         <span>
           <strong>{{ 'shell.brand' | mfTranslate }}</strong>
           <small>{{ 'shell.brand.tag' | mfTranslate }}</small>
@@ -16,9 +16,9 @@
         @for (item of nav(); track item.path) {
           <a [routerLink]="item.path" routerLinkActive="active" (click)="closeMenu()">
             <mf-icon [name]="item.icon" />
-            <span>{{ item.labelKey | mfTranslate }}</span>
-            @if (item.remote) {
-              <span class="dot" aria-hidden="true"></span>
+            <span class="label">{{ item.labelKey | mfTranslate }}</span>
+            @if (item.port) {
+              <span class="port">:{{ item.port }}</span>
             }
           </a>
         }

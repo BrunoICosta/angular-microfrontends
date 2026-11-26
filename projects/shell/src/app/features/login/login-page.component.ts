@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { IconComponent, Role, SessionStore, TranslatePipe, User } from '@mf/shared';
+import { ArchitectureDiagramComponent } from '../home/architecture-diagram.component';
 
 const DEMO_USERS: Record<Role, User> = {
   admin: { id: 'u-admin', name: 'Marina Alves', role: 'admin' },
@@ -10,7 +11,7 @@ const DEMO_USERS: Record<Role, User> = {
 
 @Component({
   selector: 'mf-login-page',
-  imports: [IconComponent, TranslatePipe],
+  imports: [ArchitectureDiagramComponent, IconComponent, TranslatePipe],
   styleUrl: './login-page.component.scss',
   templateUrl: './login-page.component.html',
 })

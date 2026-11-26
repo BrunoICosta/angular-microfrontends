@@ -1,31 +1,22 @@
-<section class="banner">
+<header class="page-header">
   <div>
-    <h1>{{ 'shell.home.title' | mfTranslate: { name: userName() } }}</h1>
+    <h1>{{ 'shell.home.title' | mfTranslate }}</h1>
     <p>{{ 'shell.home.body' | mfTranslate }}</p>
   </div>
-</section>
+</header>
 
 <dl class="stats">
   <div class="stat">
-    <span class="tile"><mf-icon name="cart" /></span>
-    <div>
-      <dt>{{ 'shell.home.stat.cart' | mfTranslate }}</dt>
-      <dd>{{ cart.count() }}</dd>
-    </div>
+    <dt>{{ 'shell.home.stat.cart' | mfTranslate }}</dt>
+    <dd>{{ cart.count() }}</dd>
   </div>
   <div class="stat">
-    <span class="tile"><mf-icon name="receipt" /></span>
-    <div>
-      <dt>{{ 'shell.home.stat.orders' | mfTranslate }}</dt>
-      <dd>{{ ordersPlaced() }}</dd>
-    </div>
+    <dt>{{ 'shell.home.stat.orders' | mfTranslate }}</dt>
+    <dd>{{ ordersPlaced() }}</dd>
   </div>
   <div class="stat">
-    <span class="tile"><mf-icon name="zap" /></span>
-    <div>
-      <dt>{{ 'shell.home.stat.events' | mfTranslate }}</dt>
-      <dd>{{ eventCount() }}</dd>
-    </div>
+    <dt>{{ 'shell.home.stat.events' | mfTranslate }}</dt>
+    <dd>{{ eventCount() }}</dd>
   </div>
 </dl>
 
@@ -33,21 +24,22 @@
 <ul class="areas">
   @for (area of areas(); track area.path) {
     <li class="card area" [class.locked]="!area.allowed">
-      <span class="tile"><mf-icon [name]="area.icon" [size]="22" /></span>
-      <h3>{{ area.labelKey | mfTranslate }}</h3>
+      <div class="head">
+        <mf-icon [name]="area.icon" />
+        <h3>{{ area.labelKey | mfTranslate }}</h3>
+        <span class="port">:{{ area.port }}</span>
+      </div>
       <p>{{ area.descriptionKey ?? '' | mfTranslate }}</p>
       <div class="foot">
         @if (area.allowed) {
-          <span class="badge success"
-            ><mf-icon name="plug" [size]="13" /> {{ 'shell.area.remote' | mfTranslate }}</span
-          >
-          <a class="btn sm primary" [routerLink]="area.path">
+          <span class="meta">{{ 'shell.area.remote' | mfTranslate }}</span>
+          <a class="btn sm" [routerLink]="area.path">
             {{ 'shell.area.open' | mfTranslate }}
-            <mf-icon name="arrow" [size]="14" />
+            <mf-icon name="arrow" [size]="16" />
           </a>
         } @else {
-          <span class="badge neutral">
-            <mf-icon name="lock" [size]="13" />
+          <span class="meta">
+            <mf-icon name="lock" [size]="16" />
             {{
               'shell.home.locked'
                 | mfTranslate: { role: ('shell.role.' + area.minimumRole | mfTranslate) }
@@ -68,7 +60,7 @@
       <ol class="feed" aria-live="polite">
         @for (row of activity(); track row.key) {
           <li>
-            <span class="tile sm"><mf-icon [name]="row.icon" [size]="16" /></span>
+            <mf-icon [name]="row.icon" [size]="16" />
             <span>{{ row.text }}</span>
           </li>
         }

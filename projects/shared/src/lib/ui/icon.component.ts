@@ -39,7 +39,7 @@ export type IconName = keyof typeof PATHS;
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      stroke-width="1.8"
+      stroke-width="1.5"
       stroke-linecap="round"
       stroke-linejoin="round"
       aria-hidden="true"
@@ -54,7 +54,7 @@ export type IconName = keyof typeof PATHS;
 })
 export class IconComponent {
   readonly name = input.required<IconName>();
-  readonly size = input(20);
+  readonly size = input(18);
 
   protected readonly path = computed(() => PATHS[this.name()]);
 }

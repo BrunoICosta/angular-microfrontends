@@ -3,7 +3,6 @@ import {
   CartStore,
   I18nService,
   IconComponent,
-  IconName,
   MoneyPipe,
   Product,
   SessionStore,
@@ -11,19 +10,6 @@ import {
   TranslatePipe,
 } from '@mf/shared';
 import { ProductsStore, SortKey } from './products.store';
-
-interface CategoryStyle {
-  readonly icon: IconName;
-  readonly hue: number;
-}
-
-const CATEGORY_STYLES: Record<string, CategoryStyle> = {
-  peripherals: { icon: 'zap', hue: 255 },
-  displays: { icon: 'layers', hue: 195 },
-  accessories: { icon: 'grid', hue: 30 },
-  audio: { icon: 'chart', hue: 330 },
-};
-const FALLBACK_STYLE: CategoryStyle = { icon: 'box', hue: 215 };
 
 @Component({
   selector: 'mf-catalog-page',
@@ -41,10 +27,6 @@ export class CatalogPageComponent {
   protected readonly locale = this.session.locale;
   protected readonly announcement = signal('');
   protected readonly sortOptions: readonly SortKey[] = ['name', 'price-asc', 'price-desc'];
-
-  protected styleOf(category: string): CategoryStyle {
-    return CATEGORY_STYLES[category] ?? FALLBACK_STYLE;
-  }
 
   protected onQuery(event: Event): void {
     this.store.query.set((event.target as HTMLInputElement).value);

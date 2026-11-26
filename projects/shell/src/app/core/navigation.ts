@@ -8,6 +8,8 @@ export interface NavItem {
   readonly minimumRole: Role;
   /** Set for areas served by a federated remote. */
   readonly remote?: string;
+  /** Dev-server port of the remote, shown as a mono tag wherever the remote appears. */
+  readonly port?: number;
 }
 
 /** Single source for the sidebar, the home cards and the page title. */
@@ -20,6 +22,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     icon: 'grid',
     minimumRole: 'viewer',
     remote: 'catalog',
+    port: 4201,
   },
   {
     path: '/orders',
@@ -28,6 +31,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     icon: 'receipt',
     minimumRole: 'manager',
     remote: 'orders',
+    port: 4202,
   },
   {
     path: '/analytics',
@@ -36,6 +40,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     icon: 'chart',
     minimumRole: 'manager',
     remote: 'analytics',
+    port: 4203,
   },
 ];
 

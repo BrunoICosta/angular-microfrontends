@@ -33,7 +33,6 @@ export class HomePageComponent {
   protected readonly cart = inject(CartStore);
 
   protected readonly locale = this.session.locale;
-  protected readonly userName = computed(() => this.session.user()?.name.split(' ')[0] ?? '');
 
   protected readonly areas = computed(() => {
     this.session.user();

@@ -4,17 +4,10 @@
   [attr.aria-label]="label()"
   [attr.viewBox]="'0 0 ' + width + ' ' + height"
 >
-  <defs>
-    <linearGradient id="mf-analytics-bar" x1="0" y1="0" x2="0" y2="1">
-      <stop class="stop-top" offset="0" />
-      <stop class="stop-bottom" offset="1" />
-    </linearGradient>
-  </defs>
-
   @for (tick of ticks(); track tick.value) {
     <line class="grid" [attr.x1]="left" [attr.x2]="right" [attr.y1]="tick.y" [attr.y2]="tick.y" />
     <text class="axis y" [attr.x]="left - 8" [attr.y]="tick.y + 4" text-anchor="end">
-      {{ tick.value | mfMoney: locale() : 0 }}
+      {{ tick.value | mfMoney: locale() }}
     </text>
   }
 
@@ -25,15 +18,13 @@
       tabindex="0"
       [class.today]="bar.today"
       [class.active]="active() === bar.index"
-      [attr.aria-label]="
-        (bar.day | mfDate: locale()) + ': ' + (bar.revenue | mfMoney: locale() : 0)
-      "
+      [attr.aria-label]="(bar.day | mfDate: locale()) + ': ' + (bar.revenue | mfMoney: locale())"
       (mouseenter)="active.set(bar.index)"
       (mouseleave)="active.set(null)"
       (focus)="active.set(bar.index)"
       (blur)="active.set(null)"
     >
-      <title>{{ bar.day | mfDate: locale() }}: {{ bar.revenue | mfMoney: locale() : 0 }}</title>
+      <title>{{ bar.day | mfDate: locale() }}: {{ bar.revenue | mfMoney: locale() }}</title>
       <rect
         class="hit"
         [attr.x]="bar.x - 3"
@@ -47,7 +38,7 @@
         [attr.y]="bar.y"
         [attr.width]="bar.width"
         [attr.height]="bar.height"
-        rx="3"
+        rx="2"
       />
     </g>
     <text
@@ -69,7 +60,7 @@
         [attr.y]="tip.y"
         [attr.width]="tooltipSize.width"
         [attr.height]="tooltipSize.height"
-        rx="6"
+        rx="4"
       />
       <text
         [attr.x]="tip.x + tooltipSize.width / 2"
@@ -85,7 +76,7 @@
         text-anchor="middle"
         class="tip-value"
       >
-        {{ tip.revenue | mfMoney: locale() : 0 }}
+        {{ tip.revenue | mfMoney: locale() }}
       </text>
     </g>
   }
